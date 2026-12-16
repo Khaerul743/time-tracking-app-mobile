@@ -6,8 +6,12 @@ import 'sqflite_storage_service.dart';
 import 'storage_service.dart';
 
 StorageService createStorageService() {
+  final rawType =
+      dotenv.isInitialized ? dotenv.env['STORAGE_TYPE'] : null;
   final storageType =
-      dotenv.env['STORAGE_TYPE']?.toLowerCase().trim() ?? 'sqflite';
+      (rawType == null || rawType.trim().isEmpty)
+          ? 'sqflite'
+          : rawType.toLowerCase().trim();
 
   if (storageType == 'localstorage' || kIsWeb) {
     return LocalStorageService();

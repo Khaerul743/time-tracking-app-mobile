@@ -8,7 +8,11 @@ import 'services/storage_factory.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await dotenv.load(fileName: '.env');
+  try {
+    await dotenv.load(fileName: '.env');
+  } catch (_) {
+    // Fallback to default configuration (sqflite) when .env is missing or empty.
+  }
 
   final storageService = createStorageService();
   final timeEntryProvider = TimeEntryProvider(storageService);
